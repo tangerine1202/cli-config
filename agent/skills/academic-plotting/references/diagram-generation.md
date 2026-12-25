@@ -14,7 +14,7 @@ The style block at the top of your prompt is the single most important factor.
 
 | Model | Best For | Notes |
 |-------|----------|-------|
-| `gemini-3-pro-image-preview` | All technical diagrams | Best text rendering, highest structural fidelity |
+| `gemini-3-pro-image` | All technical diagrams | Best text rendering, highest structural fidelity |
 | DALL-E 3 | Conceptual illustrations | Better aesthetics, worse at precise text placement |
 
 ## Prompt Architecture (6 Sections)
@@ -337,7 +337,7 @@ CONSTRAINTS:
 - NO figure numbers, NO captions, NO watermarks
 - Background: pure white #FFFFFF
 - All labels EXACTLY as written
-- Publication quality for ICML 2026
+- Publication quality for ICML
 ```
 
 ## Multi-Attempt Evaluation Rubric

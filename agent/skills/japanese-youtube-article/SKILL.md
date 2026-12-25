@@ -1,26 +1,20 @@
 ---
 name: japanese-youtube-article
 description: >
-  Converts a Japanese YouTube (or podcast) transcript into a polished, in-depth
-  Japanese-learner article: a clean written-Japanese rewrite that keeps EVERY point,
-  statistic, and anecdote, expanded to give lots of exposure by deliberately recycling key
-  vocabulary and grammar, with notable grammar patterns triple-bolded inline, plus a closing
-  文法 section listing those patterns with a Traditional-Chinese (Taiwan / 繁體中文) nuance
-  explanation and a correct-vs-incorrect usage example for each.
-
-  Trigger whenever the user uploads or pastes a Japanese YouTube/video/podcast transcript and
-  wants it turned into a readable article or study material — even if they don't say "skill"
-  or "article." Key phrases: "make an article from this transcript," "clean up this
-  transcript," "create learning material," "add grammar notes," "文法 list in 繁體中文," or
-  simply attaching a Japanese transcript and asking to process it. It differs from a plain
-  summary: the goal is a faithful, complete, expanded retelling, not a condensed summary.
+  Rewrites a Japanese YouTube or podcast transcript as a complete, expanded article for
+  learners (N3–N2) in clean written Japanese, keeping every fact and anecdote and recycling key
+  words and grammar, with a closing 文法 section explained in Traditional Chinese. This is the
+  default for a Japanese transcript: use it when the user gives one and asks for an article,
+  study material, a clean-up or grammar notes, or does not say what they want. If they mention
+  JLPT, N2/N1, 読解, exam-style text or comprehension questions, use
+  japanese-n2-reading-practice instead.
 ---
 
 # Japanese YouTube Transcript → Learner Article
 
 Turn a raw Japanese YouTube/podcast transcript into a clean, well-organized article that a
-Japanese learner (中級, N3–N2) can read comfortably, followed by a vocabulary-and-grammar
-study section with Traditional-Chinese translations.
+Japanese learner (中級, N3–N2) can read comfortably, followed by a grammar study section
+explained in Traditional Chinese.
 
 The transcript is **spoken, casual, and messy** (filler words, restarts, 話し言葉 like
 「〜だよね」「むちゃむちゃ」「やばくない?」). Your job is to rewrite it into **polished
@@ -81,7 +75,7 @@ length comes from genuine depth and repetition, never from padding.
 
 5. **Write for a learner, not an academic.** Clear, flowing paragraphs with an easy,
    patient rhythm. No bullet points in the article body — bullets are only for the
-   vocab/grammar section at the end.
+   grammar section at the end.
 
 ---
 

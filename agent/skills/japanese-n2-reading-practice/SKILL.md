@@ -1,8 +1,11 @@
 ---
 name: japanese-n2-reading-practice
-description: |-
-  Turns a Japanese podcast or YouTube transcript into a full-length reading-immersion article written in JLPT N2 reading-section register (formal 説明文・論説文・随筆 style, no furigana, no vocab list), followed by a short bonus set of real N2-style 4-choice comprehension questions with a collapsible answer key. The article — long enough for genuine reading practice — is the main deliverable; the questions are a side benefit at the end.
-  Trigger whenever the user gives a Japanese transcript and wants N2 reading practice, reading-immersion material, an "N2 reading article" for JLPT prep, or exam-format comprehension questions — even phrased as "make this into reading practice," "turn this transcript into an N2 article," or "quiz me on this in Japanese." Prefer this over the softer furigana learner-article workflow when the user trains for the N2/N1 reading section or wants exam-register text without reading aids. Also trigger for a full 5-genre N2 reading mock test from a transcript.
+description: >
+  Rewrites a Japanese podcast or YouTube transcript as a long article in JLPT N2 reading-section
+  register (説明文・論説文・随筆, no reading aids), followed by 3–5 N2-style multiple-choice
+  questions with a collapsible answer key. Use only when the user mentions JLPT, N2/N1, 読解,
+  reading practice, exam-style text, comprehension questions or a mock test. For a Japanese
+  transcript with no such cue, use japanese-youtube-article instead.
 ---
 
 # Japanese N2 Reading Practice Generator
@@ -16,10 +19,9 @@ formal written register (説明文・論説文・随筆) that the N2 reading sec
 questions are a light check at the end, not the main event — so never sacrifice article length
 or richness to get to the questions faster.
 
-This is the exam-register complement to the softer furigana learner-article workflow: it
-deliberately uses no furigana and no vocabulary list, because reading unassisted N2-register
-kanji text *is* the skill being trained. If the user wants furigana or a vocab table, that is the
-other skill's job — point them there rather than bolting it on here.
+This is the exam-register complement to `japanese-youtube-article`. It deliberately has no
+furigana, vocabulary list or grammar notes, because reading unassisted N2-register text *is* the
+skill being trained. If the user wants grammar explained, use `japanese-youtube-article`.
 
 ## Why the transcript must be rewritten, not summarized or trimmed
 
@@ -51,9 +53,9 @@ Two failure modes to avoid:
    - Give it real structure: a short lead, 3–5 developed body sections with headings, and a
      closing reflection. Preserve the depth of the source — most of the substantive ideas should
      survive, reorganized and cleaned, so the reader gets a satisfying, sustained read.
-   - Length scales with the source, but aim for a genuine long read — roughly **900–1,800
-     characters** for a typical 10–20 minute episode. Longer is fine when the source is rich; the
-     goal is reading volume, not brevity.
+   - Let the source set the length. Take the transcript without greetings, fillers, promotion and
+     repeats, and write at least about two-thirds of that length. There is no upper limit; the goal
+     is reading volume, not brevity.
    - Bold a handful of key words or set phrases inline where it aids the reader, but do **not**
      add furigana and do **not** append a vocabulary list.
 

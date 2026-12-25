@@ -1,8 +1,8 @@
 # Example output — full-length reading article + bonus questions
 
 This is the default mode: a long article for reading immersion, followed by a small bonus set of
-N2-style questions. The example is condensed to show structure; a real article runs longer
-(roughly 900–1,800字) and keeps more of the source's substance.
+N2-style questions. The example is condensed to show structure; a real article is much
+longer (see the length rule in SKILL.md) and keeps most of the source's substance.
 
 ```markdown
 # 空気を読む文化の光と影 — The upside and burden of "reading the air"

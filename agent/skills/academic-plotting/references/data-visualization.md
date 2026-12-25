@@ -46,33 +46,18 @@ plt.rcParams.update({
 
 ## Color Palettes
 
-### "Ocean Dusk" (default — professional, distinctive)
+Use Okabe-Ito for every data chart. It is colorblind-safe.
 
 ```python
-COLORS = {
-    "teal":    "#264653",   # deep, authoritative
-    "cyan":    "#2A9D8F",   # fresh, modern
-    "gold":    "#E9C46A",   # warm accent
-    "orange":  "#F4A261",   # energetic
-    "coral":   "#E76F51",   # standout (use for "our method")
-    "blue":    "#0072B2",   # Okabe-Ito accessible blue
-    "sky":     "#56B4E9",   # Okabe-Ito accessible sky
-    "gray":    "#8C8C8C",   # neutral baseline
-}
-# Semantic colors for highlighting
-OUR_COLOR = "#E76F51"       # coral — warm, draws attention
-
-# Baseline cycle: everything except OUR_COLOR, so "ours" never shares a color with a baseline
-COLOR_LIST = [c for c in COLORS.values() if c != OUR_COLOR]
-BASELINE_COLOR = "#B0BEC5"  # cool gray — recedes
-BEST_BASELINE = "#264653"   # deep teal — strongest competitor
-```
-
-### "Okabe-Ito" (maximum colorblind safety)
-
-```python
-OKABE_ITO = ["#E69F00", "#56B4E9", "#009E73", "#F0E442",
-             "#0072B2", "#D55E00", "#CC79A7", "#000000"]
+OUR_COLOR = "#D55E00"       # vermilion: reserved for "our method"
+# Baseline cycle: never contains OUR_COLOR. Keep to the first three (plus vermilion) when
+# they are enough; line charts use only those and change line style after three.
+COLOR_LIST = ["#E69F00", "#56B4E9", "#0072B2",   # orange, sky blue, blue
+              "#009E73", "#CC79A7", "#000000"]   # green, purple, black
+LINE_STYLES = ["-", "--", ":"]
+BASELINE_COLOR = "#B0BEC5"  # cool gray: recedes
+BEST_BASELINE = "#0072B2"   # strongest competitor
+# Yellow #F0E442 is also in the set, but is too faint for thin lines on white.
 ```
 
 ### Sequential Palettes (for heatmaps)
@@ -82,7 +67,7 @@ OKABE_ITO = ["#E69F00", "#56B4E9", "#009E73", "#F0E442",
 cmap_warm = sns.color_palette("YlOrRd", as_cmap=True)
 
 # Cool sequential (clean, professional)
-cmap_cool = sns.light_palette("#264653", as_cmap=True)
+cmap_cool = sns.light_palette("#0072B2", as_cmap=True)
 
 # Diverging (for correlation/difference, centered at 0)
 cmap_div = sns.color_palette("RdBu_r", as_cmap=True)
@@ -99,8 +84,8 @@ Common mistakes that make charts look "boring" and their fixes:
 |---------------|---------------|
 | Black lines, no markers | Colored lines + distinct markers per method |
 | No shading around lines | Confidence bands with `fill_between(alpha=0.12)` |
-| Generic blue bars | "Ocean Dusk" palette + white edge between bars |
-| All same color baselines | Gray baselines + coral highlight for "ours" |
+| Generic blue bars | Okabe-Ito palette + white edge between bars |
+| All same color baselines | Gray baselines + vermilion highlight for "ours" |
 | Dashed grid lines | Very faint solid grid (`alpha=0.15`) |
 | Default tight spacing | `pad_inches=0.08`, generous axis margins |
 | No value labels on bars | Small value text above each bar |
@@ -140,7 +125,8 @@ def plot_training_curves(data, metric="Loss", save_path="figures/fig_training.pd
     for i, (method, (steps, values)) in enumerate(data.items()):
         ax.plot(steps, values,
                 label=method,
-                color=COLOR_LIST[i],
+                color=COLOR_LIST[i % 3],
+                linestyle=LINE_STYLES[i // 3 % 3],
                 linewidth=1.5,
                 marker=markers[i % len(markers)],
                 markevery=max(1, len(steps) // 8),
@@ -162,9 +148,9 @@ def plot_training_curves(data, metric="Loss", save_path="figures/fig_training.pd
 ### Shaded Confidence Intervals
 
 ```python
-ax.plot(steps, mean_values, color=COLOR_LIST[0], linewidth=1.5, label="Our Method")
+ax.plot(steps, mean_values, color=OUR_COLOR, linewidth=1.5, label="Our Method")
 ax.fill_between(steps, mean_values - std_values, mean_values + std_values,
-                color=COLOR_LIST[0], alpha=0.2)
+                color=OUR_COLOR, alpha=0.2)
 ```
 
 ## Chart Type 2: Grouped Bar Chart (Ablation / Comparison)
@@ -272,7 +258,7 @@ def plot_leaderboard(models, scores, highlight_idx=-1, xlabel="Score",
     fig, ax = plt.subplots(figsize=FIG_ICML_SINGLE)
 
     y_pos = np.arange(len(models))
-    colors = [COLORS["gray"]] * len(models)
+    colors = [BASELINE_COLOR] * len(models)
     if highlight_idx >= 0:
         colors[highlight_idx] = OUR_COLOR
 
@@ -370,7 +356,8 @@ def plot_stacked_bar(categories, segments, segment_labels, colors=None,
         for j, v in enumerate(seg_values):
             if v > 5:  # Only label segments > 5%
                 ax.text(left[j] + v / 2, y_pos[j], f"{v:.0f}%",
-                        ha="center", va="center", fontsize=7, color="white")
+                        ha="center", va="center", fontsize=7,
+                        color="white" if colors[i] in ("#0072B2", "#009E73", "#000000") else "black")
         left += seg_values
 
     ax.set_yticks(y_pos)

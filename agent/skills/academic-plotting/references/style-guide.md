@@ -13,6 +13,8 @@ Standards for figure styling across major ML/AI conferences.
 
 ## Venue-Specific Figure Dimensions
 
+Use the style file for the submission year from the venue's site (`YYYY` below), and check widths against it.
+
 ### NeurIPS
 
 | Layout | Width | Notes |
@@ -21,7 +23,7 @@ Standards for figure styling across major ML/AI conferences.
 | Half width | 2.65 in | Side-by-side within column |
 | Max height | 9 in | Full page |
 
-Template: `\usepackage[final]{neurips_2025}`
+Template: `\usepackage[final]{neurips_YYYY}`
 
 ### ICML
 
@@ -31,7 +33,7 @@ Template: `\usepackage[final]{neurips_2025}`
 | Full width | 6.75 in | `\begin{figure*}` |
 | Max height | 9.25 in | Full page |
 
-Template: `\usepackage{icml2026}`
+Template: `\usepackage{icmlYYYY}`
 
 ### ICLR
 
@@ -40,7 +42,7 @@ Template: `\usepackage{icml2026}`
 | Single column | 5.5 in | ICLR is single-column |
 | Max height | 9 in | Full page |
 
-Template: `\usepackage{iclr2026_conference}`
+Template: `\usepackage{iclrYYYY_conference}`
 
 ### ACL / EMNLP
 
@@ -49,7 +51,7 @@ Template: `\usepackage{iclr2026_conference}`
 | Single column | 3.3 in | ACL is two-column |
 | Full width | 6.8 in | `\begin{figure*}` |
 
-Template: `\usepackage[hyperref]{acl2025}`
+Template: `\usepackage[review]{acl}`
 
 ### AAAI
 
@@ -60,35 +62,8 @@ Template: `\usepackage[hyperref]{acl2025}`
 
 ## Color Palettes
 
-### Recommended Colorblind-Safe Palette
-
-This palette is distinguishable under all forms of color vision deficiency:
-
-```python
-# "deep" variant — high contrast, good for lines and bars
-PALETTE_DEEP = [
-    "#4C72B0",  # blue
-    "#DD8452",  # orange
-    "#55A868",  # green
-    "#C44E52",  # red
-    "#8172B3",  # purple
-    "#937860",  # brown
-    "#DA8BC3",  # pink
-    "#8C8C8C",  # gray
-]
-```
-
-### Two-Color Schemes (ours vs. baseline)
-
-```python
-# High contrast pair
-OURS = "#C44E52"     # red — stands out
-BASELINE = "#8C8C8C" # gray — recedes
-
-# Alternative pair
-OURS = "#4C72B0"     # blue
-BASELINE = "#DD8452"  # orange
-```
+Data charts use Okabe-Ito, with vermilion `#D55E00` for "ours". The code is in
+[data-visualization.md](data-visualization.md), section "Color Palettes".
 
 ### Gradient Schemes (for heatmaps / continuous data)
 

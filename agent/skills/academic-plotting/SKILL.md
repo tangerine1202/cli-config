@@ -86,13 +86,13 @@ The user will typically provide one of these inputs — not a ready-made specifi
 → 3 entities, cycle layout, dashed feedback arrow → **Workflow 1 (Gemini)**
 
 **Data → Chart**: "GPT-4: MMLU 86.4, HumanEval 67.0. Ours: 88.1, 71.2. Llama-3: 79.3, 62.1."
-→ 3 methods × 2 benchmarks → **Workflow 2 (grouped bar)**, highlight "Ours" in coral
+→ 3 methods × 2 benchmarks → **Workflow 2 (grouped bar)**, highlight "Ours" in vermilion
 
 ---
 
 ## Workflow 1: Architecture & System Diagrams (AI Image Generation)
 
-Use Gemini 3 Pro Image Preview to generate diagrams. **Choose a visual style first** — this is the single biggest factor in whether the figure looks professional or generic.
+Use the Gemini image model to generate diagrams. **Choose a visual style first** — this is the single biggest factor in whether the figure looks professional or generic.
 
 ### Visual Styles
 
@@ -175,7 +175,7 @@ VISUAL STYLE — CLASSIC ACCENT BAR:
 
 ### Curated Color Palettes
 
-**"Ocean Dusk"** (professional, calming — default recommendation):
+**"Ocean Dusk"** (professional, calming — default for diagrams):
 `#264653` deep teal, `#2A9D8F` teal, `#E9C46A` gold, `#F4A261` sandy orange, `#E76F51` burnt coral
 
 **"Ink & Wash"** (for 简笔画 style):
@@ -184,7 +184,7 @@ VISUAL STYLE — CLASSIC ACCENT BAR:
 **"Nord"** (for modern minimal):
 `#2E3440` polar night, `#5E81AC` frost blue, `#A3BE8C` aurora green, `#EBCB8B` aurora yellow, `#BF616A` aurora red
 
-**"Okabe-Ito"** (universal colorblind-safe, required for data charts):
+**"Okabe-Ito"** (colorblind-safe, required for all data charts; see Workflow 2):
 `#E69F00` orange, `#56B4E9` sky blue, `#009E73` green, `#F0E442` yellow, `#0072B2` blue, `#D55E00` vermillion, `#CC79A7` pink
 
 ### Checklist
@@ -235,7 +235,9 @@ if not API_KEY:
     print("  Get a key at: https://aistudio.google.com/apikey")
     sys.exit(1)
 
-MODEL = "gemini-3-pro-image-preview"
+# Image models get retired. If this one is not found, pick the replacement listed at
+# https://ai.google.dev/gemini-api/docs/deprecations
+MODEL = os.environ.get("GEMINI_IMAGE_MODEL", "gemini-3-pro-image")
 OUTPUT_DIR = Path(__file__).resolve().parent
 client = genai.Client(api_key=API_KEY)
 
@@ -341,12 +343,14 @@ plt.rcParams.update({
     "lines.linewidth": 1.8, "lines.markersize": 5,
 })
 
-# --- "Ocean Dusk" palette (professional, distinctive, colorblind-safe) ---
-# COLORS is the baseline cycle only; coral is reserved for OUR_COLOR so "Ours"
-# never shares a color with a baseline.
-COLORS = ["#264653", "#2A9D8F", "#E9C46A", "#F4A261",
-          "#0072B2", "#56B4E9", "#8C8C8C"]
-OUR_COLOR = "#E76F51"       # coral — warm, stands out
+# --- Okabe-Ito palette (colorblind-safe) ---
+# COLORS is the baseline cycle only; vermilion is reserved for OUR_COLOR so "Ours"
+# never shares a color with a baseline. The first three plus vermilion are the most
+# distinct, so line charts use only those and change line style after three baselines.
+COLORS = ["#E69F00", "#56B4E9", "#0072B2",   # orange, sky blue, blue
+          "#009E73", "#CC79A7", "#000000"]   # green, purple, black: bars only
+LINE_STYLES = ["-", "--", ":"]
+OUR_COLOR = "#D55E00"       # vermilion — stands out
 BASELINE_COLOR = "#B0BEC5"  # cool gray — recedes
 FIG_SINGLE, FIG_FULL = (3.25, 2.5), (6.75, 2.8)
 ```
@@ -358,9 +362,11 @@ FIG_SINGLE, FIG_FULL = (3.25, 2.5), (6.75, 2.8)
 ```python
 fig, ax = plt.subplots(figsize=FIG_SINGLE)
 markers = ["o", "s", "^", "D", "v"]
+baselines = [m for m in results if m != "Ours"]
 for i, (method, (mean, std)) in enumerate(results.items()):
-    color = OUR_COLOR if method == "Ours" else COLORS[i]
-    ax.plot(steps, mean, label=method, color=color,
+    k = 0 if method == "Ours" else baselines.index(method)
+    color = OUR_COLOR if method == "Ours" else COLORS[k % 3]
+    ax.plot(steps, mean, label=method, color=color, linestyle=LINE_STYLES[k // 3 % 3],
             marker=markers[i % 5], markevery=max(1, len(steps)//8),
             markersize=4, zorder=3)
     ax.fill_between(steps, mean - std, mean + std, color=color, alpha=0.12)
@@ -378,8 +384,9 @@ fig, ax = plt.subplots(figsize=FIG_FULL)
 x = np.arange(len(categories))
 n = len(methods)
 width = 0.7 / n
+baselines = [m for m in methods if m != "Ours"]  # more than 6: use a horizontal bar chart
 for i, (method, scores) in enumerate(methods.items()):
-    color = OUR_COLOR if method == "Ours" else COLORS[i]
+    color = OUR_COLOR if method == "Ours" else COLORS[baselines.index(method)]
     offset = (i - n / 2 + 0.5) * width
     bars = ax.bar(x + offset, scores, width * 0.9, label=method, color=color,
                   edgecolor="white", linewidth=0.5)
@@ -465,8 +472,7 @@ fig.savefig("figures/fig_leaderboard.pdf")
 |------|-----------|-------------|
 | Architecture diagrams | Gemini generation | TikZ (manual), draw.io (interactive), Mermaid (simple) |
 | Data charts | matplotlib/seaborn | Plotly (interactive), R/ggplot2 (statistics-heavy) |
-| Full paper writing | Use with `ml-paper-writing` | — |
-| Poster figures | Larger fonts, wider | `latex-posters` skill |
+| Poster figures | Larger fonts, wider | — |
 | Presentation figures | Larger text, fewer details | PowerPoint/Keynote export |
 
 ---
