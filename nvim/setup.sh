@@ -259,8 +259,8 @@ mkdir -p "$(dirname "$NVIM_CONFIG_DIR")"
 
 # Copy all files
 if command -v rsync &> /dev/null; then
-    # Use rsync if available (preserves permissions and is more efficient)
-    rsync -a --exclude='.git' --exclude='.gitignore' --exclude='setup.sh' --exclude='README.md' "$SCRIPT_DIR/" "$NVIM_CONFIG_DIR/"
+    # Use rsync if available (preserves permissions, but not owner or group)
+    rsync -a --no-owner --no-group --exclude='.git' --exclude='.gitignore' --exclude='setup.sh' --exclude='README.md' "$SCRIPT_DIR/" "$NVIM_CONFIG_DIR/"
 else
     # Fallback to cp
     cp -r "$SCRIPT_DIR/." "$NVIM_CONFIG_DIR/"

@@ -12,15 +12,15 @@ echo "Setting up on $MACHINE..."
 
 # vim
 if [ -d .vim ]; then
-    rsync -avr .vim   $HOME
+    rsync -avr --no-owner --no-group .vim   $HOME
 fi
 if [ -f .vimrc ]; then
-    rsync -av  .vimrc $HOME
+    rsync -av --no-owner --no-group  .vimrc $HOME
 fi
 
 # tmux
 if [ -f .tmux.conf ]; then
-    rsync -av  .tmux.conf $HOME
+    rsync -av --no-owner --no-group  .tmux.conf $HOME
     if command -v tmux &> /dev/null; then
         tmux source-file ~/.tmux.conf 2>/dev/null || true
     fi
@@ -28,7 +28,7 @@ fi
 
 # neovim
 if [ -d nvim ]; then
-    rsync -avr nvim $HOME/.config
+    rsync -avr --no-owner --no-group nvim $HOME/.config
 fi
 
 # Claude Code skills, agents, and global rules
