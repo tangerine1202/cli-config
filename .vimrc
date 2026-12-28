@@ -59,7 +59,16 @@ set listchars=eol:$,tab::\ ,trail:.,extends:>,precedes:<,nbsp:_
 "     set termguicolors
 "   endif
 " endif
-set termguicolors
+" 24-bit color only where Vim and the terminal support it. Otherwise onedark
+" uses its own 256-color palette (Tera Term, whose default TERM is plain xterm).
+if has('termguicolors') && ($COLORTERM =~# '^\(truecolor\|24bit\)$' || $TERM =~# '256color' || !empty($TMUX))
+  if !has('nvim')
+    " older Vim only fills these in when TERM starts with xterm
+    let &t_8f = "\<Esc>[38;2;%lu;%lu;%lum"
+    let &t_8b = "\<Esc>[48;2;%lu;%lu;%lum"
+  endif
+  set termguicolors
+endif
 
 " Remove background color (only when running in terminals$)
 " if (has("autocmd") && !has("gui_running"))$
